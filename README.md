@@ -1,19 +1,54 @@
-Verschieden Logistikanbieter für ein und den selben Auftrag für mehr Preistransparennz
+# shipped
 
-Wie ein Check24 für Transportaufträge als Privatperson für einen Umzug irgendwo noch Platz in nem LKW oder als Unternehmen auch irgendwie man kann dann eintragen ich hab 1t Holz in baumstämmen und das muss am Sonntnag in Graz oder STuttgart oder Basel oder irgendeiner STadt im Dachraum sein und dann sieht man von verschiedenen Anbietern Preisangebote und man hat dann nein Profil mit Pickup adressen und kann genaue Adressen anngeben wo man das hingeliefert haben möchte und man kann dann menge und material und datum agneben und sich dann nauc nmit den unternehmen zum beipsiel in kontakt setzen um details zu besprechen und man kann dann raten wie sicher der transport war für andere kunden mehr transparenz in der logistikbranche und geht für lkw aber auch für zug erstmal nur im dachraum eine website aber modernneres und minimalistischeres designn als check24 und es heißt shipped erstmal nur platzhalterlogo
+**shipped** ist ein UI-/UX-Prototyp: Transportaufträge im DACH-Raum vergleichen — ähnlich wie ein Vergleichsportal (z. B. Check24), aber für Logistik: LKW, Bahn und Beiladung auf freien Kapazitäten.
 
----
+> Demo ohne Backend. Alle Daten, Konten und Preise sind lokal im Browser simuliert — geeignet zum Zeigen von Produktidee, Flows und Oberfläche, nicht für echten Betrieb.
 
-## Prototyp starten
+## Idee
+
+In der Logistik fehlt oft **Preistransparenz** und ein einfacher Einstieg für kleine Sendungen (Umzugsteil, Paletten, Holz) genauso wie für größere Mengen. **shipped** bündelt auf einen Auftrag hin:
+
+- **Vergleich** mehrerer Angebote (Preis, Laufzeit, CO₂-Hinweis, Sicherheitsbewertungen)
+- **Transportarten**: LKW-Direkt, Schiene (ab größerer Strecke), Beiladung in fahrenden LKWs
+- **Profil** mit gespeicherten Abholadressen, Anfragen, Chat-Simulation und Bewertungen nach Transport
+- **Zwei Rollen in der Demo**: Kunde (Privat/Unternehmen) und Anbieter (Spedition/Bahn) mit Registrierung und Anbieter-Portal
+
+Die Namen der Speditionen, Bewertungen und Preise sind **frei erfunden** und dienen nur der Veranschaulichung.
+
+## Was die Demo zeigen soll
+
+| Thema         | Umsetzung in der Demo                                                                          |
+| ------------- | ---------------------------------------------------------------------------------------------- |
+| Kernflow      | Auftrag eingeben → Ergebnisliste filtern/sortieren → Anbieter kontaktieren → Verlauf im Profil |
+| Vertrauen     | Sterne-Bewertungen zu Sicherheit, Pünktlichkeit, Kommunikation; „geprüfte Anbieter“            |
+| Produktdenken | Zielgruppen Privat vs. Unternehmen, Anbieter-Onboarding, Preis-Disclaimer                      |
+| Design        | Ruhiges, minimalistisches UI (hell, viel Weißraum, Akzentfarbe)                                |
+
+## Tech-Stack
+
+- [React](https://react.dev/) 18 + [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/) (Build & Dev-Server)
+- [React Router](https://reactrouter.com/) (Client-Routing)
+- Keine UI-Bibliothek — eigenes CSS in `src/styles.css`
+- State & Persistenz: `localStorage` (`src/lib/store.ts`), Key `shipped:v2`
+
+## Routen
+
+| Pfad                         | Inhalt                                                      |
+| ---------------------------- | ----------------------------------------------------------- |
+| `/`                          | Startseite mit Suche und Beispiel-Aufträgen                 |
+| `/suche?…`                   | Vergleichsergebnisse (Query-Parameter aus dem Suchformular) |
+| `/anbieter`                  | Übersicht der Demo-Anbieter                                 |
+| `/anbieter/:id`              | Anbieterprofil mit Bewertungen                              |
+| `/profil`                    | Kundenprofil (Adressen, Anfragen, Bewertungen)              |
+| `/anmelden`, `/registrieren` | Demo-Login/Registrierung (Kunde oder Unternehmen/Anbieter)  |
+| `/anbieter/portal`           | Anbieter-Dashboard nach Anbieter-Login                      |
+
+## Lokal starten
 
 ```bash
 npm install
 npm run dev
 ```
 
-Dann http://localhost:5173 öffnen.
-
-- `src/pages` – Startseite, Vergleich (`/suche`), Anbieter (`/anbieter`), Profil (`/profil`)
-- `src/lib/pricing.ts` – Preis- und Laufzeitberechnung (Entfernung, Gewicht, Fahrzeug, Bahn, Beiladung, Sonntagsfahrverbot)
-- `src/data` – Demo-Städte (DACH) und Demo-Anbieter mit Bewertungen
-- `src/lib/store.ts` – Profil, Abholadressen, Anfragen und Bewertungen (aktuell im localStorage des Browsers)
+Im Browser: [http://localhost:5173](http://localhost:5173)

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, type MouseEvent } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { CITIES } from '../data/cities'
 import { useStore } from '../lib/store'
@@ -17,7 +17,7 @@ export function Logo() {
 }
 
 export function Header() {
-  const { requests } = useStore()
+  const { requests, isLoggedIn, sessionUser } = useStore()
   const open = requests.filter((r) => r.status !== 'abgeschlossen').length
   return (
     <header className="header">
@@ -28,10 +28,22 @@ export function Header() {
         <nav className="nav">
           <NavLink to="/" end>Vergleichen</NavLink>
           <NavLink to="/anbieter">Anbieter</NavLink>
-          <NavLink to="/profil" className="nav-profile">
-            Mein Profil
-            {open > 0 && <span className="nav-badge">{open}</span>}
-          </NavLink>
+          {isLoggedIn && sessionUser?.role === 'anbieter' ? (
+            <NavLink to="/anbieter/portal">Anbieter-Portal</NavLink>
+          ) : (
+            <NavLink to="/registrieren?konto=unternehmen">Anbieter werden</NavLink>
+          )}
+          {isLoggedIn ? (
+            <NavLink to={sessionUser?.role === 'anbieter' ? '/anbieter/portal' : '/profil'} className="nav-profile">
+              {sessionUser?.role === 'anbieter' ? 'Portal' : 'Mein Profil'}
+              {sessionUser?.role === 'kunde' && open > 0 && <span className="nav-badge">{open}</span>}
+            </NavLink>
+          ) : (
+            <>
+              <NavLink to="/anmelden">Anmelden</NavLink>
+              <NavLink to="/registrieren" className="nav-cta">Registrieren</NavLink>
+            </>
+          )}
         </nav>
       </div>
     </header>
@@ -39,33 +51,16 @@ export function Header() {
 }
 
 export function Footer() {
+  const noop = (e: MouseEvent) => e.preventDefault()
   return (
     <footer className="footer">
-      <div className="container footer-inner">
-        <div>
-          <Logo />
-          <p className="muted small">Transparente Transportpreise für Deutschland, Österreich und die Schweiz.</p>
-        </div>
-        <div className="footer-cols">
-          <div>
-            <strong>Plattform</strong>
-            <Link to="/">Vergleichen</Link>
-            <Link to="/anbieter">Anbieter</Link>
-            <Link to="/profil">Profil</Link>
-          </div>
-          <div>
-            <strong>Für Speditionen</strong>
-            <a href="#" onClick={(e) => e.preventDefault()}>Anbieter werden</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Freie Kapazitäten melden</a>
-          </div>
-          <div>
-            <strong>Rechtliches</strong>
-            <a href="#" onClick={(e) => e.preventDefault()}>Impressum</a>
-            <a href="#" onClick={(e) => e.preventDefault()}>Datenschutz</a>
-          </div>
-        </div>
+      <div className="container footer-line muted small">
+        <span>shipped © 2026</span>
+        <span className="footer-sep">·</span>
+        <a href="#" onClick={noop} className="footer-link">Impressum</a>
+        <span className="footer-sep">·</span>
+        <a href="#" onClick={noop} className="footer-link">Datenschutz</a>
       </div>
-      <div className="container footer-bottom muted small">© 2026 shipped · Prototyp mit Demo-Daten</div>
     </footer>
   )
 }

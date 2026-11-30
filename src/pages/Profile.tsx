@@ -1,8 +1,10 @@
-import { useState, type FormEvent } from 'react'
+import { useState, type FormEvent, type ReactNode } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { CityDatalist, ProviderMark, StarInput } from '../components/ui'
 import { getProvider } from '../data/providers'
 import { fmtDateTime, fmtEUR, toISODate, today } from '../lib/format'
+import { DemoBanner } from '../components/DemoBanner'
+import { displayName } from '../lib/auth'
 import { actions, useStore } from '../lib/store'
 import type { TransportRequest } from '../types'
 
@@ -21,15 +23,51 @@ const STATUS_LABEL: Record<TransportRequest['status'], string> = {
 export function Profile() {
   const [params, setParams] = useSearchParams()
   const tab = params.get('tab') ?? 'anfragen'
-  const { account } = useStore()
+  const { account, isLoggedIn, sessionUser } = useStore()
+
+  if (!isLoggedIn) {
+    return (
+      <div className="container page">
+        <DemoBanner />
+        <div className="empty">
+          <h2>Profil &amp; Anfragen</h2>
+          <p className="muted">
+            Du kannst die Suche auch ohne Konto nutzen. Für gespeicherte Adressen, Anfragen-Chat und Bewertungen legst du ein
+            kostenloses Demo-Profil an – alles bleibt nur in diesem Browser.
+          </p>
+          <AuthLinks>
+            <Link to="/registrieren" className="btn btn-primary">Profil erstellen</Link>
+            <Link to="/anmelden" className="btn">Anmelden</Link>
+          </AuthLinks>
+        </div>
+      </div>
+    )
+  }
+
+  if (sessionUser?.role === 'anbieter') {
+    return (
+      <div className="container page empty">
+        <h2>Kundenprofil</h2>
+        <p className="muted">Du bist als Anbieter angemeldet.</p>
+        <Link to="/anbieter/portal" className="btn btn-primary">Zum Anbieter-Portal</Link>
+      </div>
+    )
+  }
+
+  const title = sessionUser ? displayName(sessionUser) : account.name || 'Mein Profil'
 
   return (
     <div className="container page">
+      <DemoBanner compact />
       <div className="profile-head">
-        <div className="avatar">{(account.company || account.name || '?').slice(0, 1).toUpperCase()}</div>
+        <div className="avatar">{title.slice(0, 1).toUpperCase()}</div>
         <div>
-          <h1>{account.type === 'unternehmen' ? account.company || 'Mein Unternehmen' : account.name || 'Mein Profil'}</h1>
-          <p className="muted">{account.type === 'unternehmen' ? 'Unternehmenskonto' : 'Privatkonto'}</p>
+          <h1>{title}</h1>
+          <p className="muted">
+            {account.type === 'unternehmen' ? 'Unternehmenskonto' : 'Privatkonto'}
+            {' · '}
+            <button type="button" className="link small" onClick={() => actions.logout()}>Abmelden</button>
+          </p>
         </div>
       </div>
       <div className="tabs">
@@ -231,6 +269,10 @@ function Addresses() {
       </form>
     </div>
   )
+}
+
+function AuthLinks({ children }: { children: ReactNode }) {
+  return <div className="row gap" style={{ justifyContent: 'center' }}>{children}</div>
 }
 
 function AccountForm() {

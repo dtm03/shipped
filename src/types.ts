@@ -60,6 +60,37 @@ export type Account = {
   phone: string
 }
 
+export type UserRole = 'kunde' | 'anbieter'
+
+export type ProviderApplicationStatus = 'entwurf' | 'eingereicht' | 'geprüft'
+
+/** Anbieter-Stammdaten (Demo: nur lokal, noch nicht in der öffentlichen Suche). */
+export type ProviderApplication = {
+  companyName: string
+  city: string
+  country: 'DE' | 'AT' | 'CH'
+  contactName: string
+  phone: string
+  vatId: string
+  modes: Mode[]
+  beiladung: boolean
+  maxTons: number
+  specialties: string[]
+  description: string
+  status: ProviderApplicationStatus
+  submittedAt?: string
+}
+
+export type StoredUser = {
+  id: string
+  email: string
+  /** Nur Demo – in Produktion gehört das ins Backend (gehasht). */
+  password: string
+  role: UserRole
+  account: Account
+  provider?: ProviderApplication
+}
+
 export type Message = { from: 'user' | 'provider'; text: string; at: string }
 export type RequestStatus = 'angefragt' | 'gebucht' | 'abgeschlossen'
 

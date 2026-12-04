@@ -1,54 +1,54 @@
 # shipped
 
-**shipped** ist ein UI-/UX-Prototyp: Transportaufträge im DACH-Raum vergleichen — ähnlich wie ein Vergleichsportal (z. B. Check24), aber für Logistik: LKW, Bahn und Beiladung auf freien Kapazitäten.
+**shipped** is a UI/UX prototype: compare transport orders across the DACH region, similar to a comparison portal (e.g. Check24), but for logistics: truck, rail, and part-load on free capacity.
 
-> Demo ohne Backend. Alle Daten, Konten und Preise sind lokal im Browser simuliert — geeignet zum Zeigen von Produktidee, Flows und Oberfläche, nicht für echten Betrieb.
+> Demo without a backend. All data, accounts, and prices are simulated locally in the browser. Suitable for showing the product idea, flows, and interface, not for real operation.
 
-## Idee
+## Idea
 
-In der Logistik fehlt oft **Preistransparenz** und ein einfacher Einstieg für kleine Sendungen (Umzugsteil, Paletten, Holz) genauso wie für größere Mengen. **shipped** bündelt auf einen Auftrag hin:
+In logistics, price transparency is often lacking, as is a simple entry point for small shipments (partial moves, pallets, timber) as well as for larger volumes. **shipped** bundles the following into a single order:
 
-- **Vergleich** mehrerer Angebote (Preis, Laufzeit, CO₂-Hinweis, Sicherheitsbewertungen)
-- **Transportarten**: LKW-Direkt, Schiene (ab größerer Strecke), Beiladung in fahrenden LKWs
-- **Profil** mit gespeicherten Abholadressen, Anfragen, Chat-Simulation und Bewertungen nach Transport
-- **Zwei Rollen in der Demo**: Kunde (Privat/Unternehmen) und Anbieter (Spedition/Bahn) mit Registrierung und Anbieter-Portal
+- **Comparison** of multiple offers (price, transit time, CO₂ indicator, safety ratings)
+- **Transport modes**: direct truck, rail (from longer distances), part-load in trucks already on the road
+- **Profile** with saved pickup addresses, requests, chat simulation, and reviews after transport
+- **Two roles in the demo**: customer (private/business) and provider (freight forwarder/rail) with registration and a provider portal
 
-Die Namen der Speditionen, Bewertungen und Preise sind **frei erfunden** und dienen nur der Veranschaulichung.
+The names of the freight forwarders, ratings, and prices are **entirely fictional** and serve illustration purposes only.
 
-## Was die Demo zeigen soll
+## What the demo should show
 
-| Thema         | Umsetzung in der Demo                                                                          |
-| ------------- | ---------------------------------------------------------------------------------------------- |
-| Kernflow      | Auftrag eingeben → Ergebnisliste filtern/sortieren → Anbieter kontaktieren → Verlauf im Profil |
-| Vertrauen     | Sterne-Bewertungen zu Sicherheit, Pünktlichkeit, Kommunikation; „geprüfte Anbieter“            |
-| Produktdenken | Zielgruppen Privat vs. Unternehmen, Anbieter-Onboarding, Preis-Disclaimer                      |
-| Design        | Ruhiges, minimalistisches UI (hell, viel Weißraum, Akzentfarbe)                                |
+| Topic           | Implementation in the demo                                                                                     |
+| --------------- | -------------------------------------------------------------------------------------------------------------- |
+| Core flow       | Enter order → filter/sort result list → contact provider → history in profile                                  |
+| Trust           | Star ratings for safety, punctuality, communication; "verified providers"                                      |
+| Product thinking | Target groups private vs. business, provider onboarding, price disclaimer                                     |
+| Design          | Calm, minimalist UI (light, lots of white space, accent color)                                                 |
 
-## Tech-Stack
+## Tech stack
 
 - [React](https://react.dev/) 18 + [TypeScript](https://www.typescriptlang.org/)
-- [Vite](https://vitejs.dev/) (Build & Dev-Server)
-- [React Router](https://reactrouter.com/) (Client-Routing)
-- Keine UI-Bibliothek — eigenes CSS in `src/styles.css`
-- State & Persistenz: `localStorage` (`src/lib/store.ts`), Key `shipped:v2`
+- [Vite](https://vitejs.dev/) (build & dev server)
+- [React Router](https://reactrouter.com/) (client-side routing)
+- No UI library — custom CSS in `src/styles.css`
+- State & persistence: `localStorage` (`src/lib/store.ts`), key `shipped:v2`
 
-## Routen
+## Routes
 
-| Pfad                         | Inhalt                                                      |
-| ---------------------------- | ----------------------------------------------------------- |
-| `/`                          | Startseite mit Suche und Beispiel-Aufträgen                 |
-| `/suche?…`                   | Vergleichsergebnisse (Query-Parameter aus dem Suchformular) |
-| `/anbieter`                  | Übersicht der Demo-Anbieter                                 |
-| `/anbieter/:id`              | Anbieterprofil mit Bewertungen                              |
-| `/profil`                    | Kundenprofil (Adressen, Anfragen, Bewertungen)              |
-| `/anmelden`, `/registrieren` | Demo-Login/Registrierung (Kunde oder Unternehmen/Anbieter)  |
-| `/anbieter/portal`           | Anbieter-Dashboard nach Anbieter-Login                      |
+| Path                         | Content                                                         |
+| ---------------------------- | --------------------------------------------------------------- |
+| `/`                          | Home page with search and example orders                        |
+| `/suche?…`                   | Comparison results (query parameters from the search form)      |
+| `/anbieter`                  | Overview of demo providers                                      |
+| `/anbieter/:id`              | Provider profile with reviews                                   |
+| `/profil`                    | Customer profile (addresses, requests, reviews)                 |
+| `/anmelden`, `/registrieren` | Demo login/registration (customer or business/provider)         |
+| `/anbieter/portal`           | Provider dashboard after provider login                         |
 
-## Lokal starten
+## Run locally
 
 ```bash
 npm install
 npm run dev
 ```
 
-Im Browser: [http://localhost:5173](http://localhost:5173)
+In the browser: [http://localhost:5173](http://localhost:5173)
